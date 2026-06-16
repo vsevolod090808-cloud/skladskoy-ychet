@@ -6,6 +6,7 @@ namespace WindowsFormsApp1.Models
     public class InventoryItem
     {
         public int Id { get; set; }
+        public string InventoryNumber { get; set; }
         public string Name { get; set; }
         public int Quantity { get; set; }
         public string Location { get; set; }
@@ -14,6 +15,7 @@ namespace WindowsFormsApp1.Models
 
         public InventoryItem()
         {
+            InventoryNumber = string.Empty;
             Name = string.Empty;
             Location = string.Empty;
             Status = "Исправно";

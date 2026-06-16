@@ -8,6 +8,7 @@ namespace WindowsFormsApp1.Forms
 {
     public class ItemForm : Form
     {
+        private readonly TextBox _inventoryNumberTextBox;
         private readonly TextBox _nameTextBox;
         private readonly NumericUpDown _quantityInput;
         private readonly ComboBox _locationCombo;
@@ -47,10 +48,11 @@ namespace WindowsFormsApp1.Forms
             };
             ThemeManager.StyleLabel(titleLabel, true);
 
-            _nameTextBox = CreateTextBox(24, 88, 392);
+            _inventoryNumberTextBox = CreateTextBox(24, 88, 392);
+            _nameTextBox = CreateTextBox(24, 152, 392);
             _quantityInput = new NumericUpDown
             {
-                Location = new Point(24, 152),
+                Location = new Point(24, 216),
                 Width = 392,
                 Minimum = 1,
                 Maximum = 99999,
@@ -62,7 +64,7 @@ namespace WindowsFormsApp1.Forms
 
             _locationCombo = new ComboBox
             {
-                Location = new Point(24, 216),
+                Location = new Point(24, 280),
                 Width = 392,
                 DropDownStyle = ComboBoxStyle.DropDown
             };
@@ -71,28 +73,29 @@ namespace WindowsFormsApp1.Forms
 
             _statusCombo = new ComboBox
             {
-                Location = new Point(24, 280),
+                Location = new Point(24, 344),
                 Width = 392,
                 DropDownStyle = ComboBoxStyle.DropDownList
             };
             _statusCombo.Items.AddRange(Statuses);
             ThemeManager.StyleComboBox(_statusCombo);
 
-            _noteTextBox = CreateTextBox(24, 360, 392);
+            _noteTextBox = CreateTextBox(24, 424, 392);
             _noteTextBox.Multiline = true;
             _noteTextBox.Height = 56;
             _noteTextBox.ScrollBars = ScrollBars.Vertical;
 
-            AddLabel("Название *", 24, 68);
-            AddLabel("Количество (шт.) *", 24, 132);
-            AddLabel("Место хранения *", 24, 196);
-            AddLabel("Состояние *", 24, 260);
-            AddLabel("Примечание", 24, 340);
+            AddLabel("Инвентарный номер", 24, 68);
+            AddLabel("Название *", 24, 132);
+            AddLabel("Количество (шт.) *", 24, 196);
+            AddLabel("Место хранения *", 24, 260);
+            AddLabel("Состояние *", 24, 324);
+            AddLabel("Примечание", 24, 404);
 
             var saveButton = new RoundedButton
             {
                 Text = "Сохранить",
-                Location = new Point(24, 424),
+                Location = new Point(24, 496),
                 Size = new Size(188, 44),
                 ForeColor = Color.White
             };
@@ -101,13 +104,16 @@ namespace WindowsFormsApp1.Forms
             var cancelButton = new RoundedButton
             {
                 Text = "Отмена",
-                Location = new Point(228, 424),
+                Location = new Point(228, 496),
                 Size = new Size(188, 44),
                 ForeColor = Color.White
             };
             cancelButton.Click += CancelButton_Click;
 
+            ClientSize = new Size(440, 560);
+
             Controls.Add(titleLabel);
+            Controls.Add(_inventoryNumberTextBox);
             Controls.Add(_nameTextBox);
             Controls.Add(_quantityInput);
             Controls.Add(_locationCombo);
@@ -118,6 +124,7 @@ namespace WindowsFormsApp1.Forms
 
             if (item != null)
             {
+                _inventoryNumberTextBox.Text = item.InventoryNumber ?? string.Empty;
                 _nameTextBox.Text = item.Name ?? string.Empty;
                 _quantityInput.Value = Math.Max(_quantityInput.Minimum, Math.Min(_quantityInput.Maximum, item.Quantity));
                 if (!string.IsNullOrEmpty(item.Location))
@@ -200,6 +207,7 @@ namespace WindowsFormsApp1.Forms
 
             ResultItem = new InventoryItem
             {
+                InventoryNumber = _inventoryNumberTextBox.Text.Trim(),
                 Name = _nameTextBox.Text.Trim(),
                 Quantity = (int)_quantityInput.Value,
                 Location = _locationCombo.Text.Trim(),

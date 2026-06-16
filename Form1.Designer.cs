@@ -24,6 +24,8 @@
             this.statusLabel = new System.Windows.Forms.Label();
             this.locationFilterCombo = new System.Windows.Forms.ComboBox();
             this.locationLabel = new System.Windows.Forms.Label();
+            this.inventoryNumberTextBox = new System.Windows.Forms.TextBox();
+            this.inventoryNumberLabel = new System.Windows.Forms.Label();
             this.searchTextBox = new System.Windows.Forms.TextBox();
             this.searchLabel = new System.Windows.Forms.Label();
             this.mainLayout = new System.Windows.Forms.TableLayoutPanel();
@@ -75,6 +77,8 @@
             this.filterPanel.Controls.Add(this.statusLabel);
             this.filterPanel.Controls.Add(this.locationFilterCombo);
             this.filterPanel.Controls.Add(this.locationLabel);
+            this.filterPanel.Controls.Add(this.inventoryNumberTextBox);
+            this.filterPanel.Controls.Add(this.inventoryNumberLabel);
             this.filterPanel.Controls.Add(this.searchTextBox);
             this.filterPanel.Controls.Add(this.searchLabel);
             this.filterPanel.Dock = System.Windows.Forms.DockStyle.Top;
@@ -88,41 +92,60 @@
             // 
             this.statusFilterCombo.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             this.statusFilterCombo.Font = new System.Drawing.Font("Segoe UI", 9.5F);
-            this.statusFilterCombo.Location = new System.Drawing.Point(700, 18);
+            this.statusFilterCombo.Location = new System.Drawing.Point(880, 18);
             this.statusFilterCombo.Name = "statusFilterCombo";
-            this.statusFilterCombo.Size = new System.Drawing.Size(200, 25);
-            this.statusFilterCombo.TabIndex = 5;
+            this.statusFilterCombo.Size = new System.Drawing.Size(192, 25);
+            this.statusFilterCombo.TabIndex = 7;
             this.statusFilterCombo.SelectedIndexChanged += new System.EventHandler(this.FilterChanged);
             // 
             // statusLabel
             // 
             this.statusLabel.AutoSize = true;
             this.statusLabel.Font = new System.Drawing.Font("Segoe UI", 9F);
-            this.statusLabel.Location = new System.Drawing.Point(620, 22);
+            this.statusLabel.Location = new System.Drawing.Point(820, 22);
             this.statusLabel.Name = "statusLabel";
             this.statusLabel.Size = new System.Drawing.Size(64, 15);
-            this.statusLabel.TabIndex = 4;
+            this.statusLabel.TabIndex = 6;
             this.statusLabel.Text = "Состояние";
             // 
             // locationFilterCombo
             // 
             this.locationFilterCombo.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             this.locationFilterCombo.Font = new System.Drawing.Font("Segoe UI", 9.5F);
-            this.locationFilterCombo.Location = new System.Drawing.Point(400, 18);
+            this.locationFilterCombo.Location = new System.Drawing.Point(640, 18);
             this.locationFilterCombo.Name = "locationFilterCombo";
-            this.locationFilterCombo.Size = new System.Drawing.Size(200, 25);
-            this.locationFilterCombo.TabIndex = 3;
+            this.locationFilterCombo.Size = new System.Drawing.Size(168, 25);
+            this.locationFilterCombo.TabIndex = 5;
             this.locationFilterCombo.SelectedIndexChanged += new System.EventHandler(this.FilterChanged);
             // 
             // locationLabel
             // 
             this.locationLabel.AutoSize = true;
             this.locationLabel.Font = new System.Drawing.Font("Segoe UI", 9F);
-            this.locationLabel.Location = new System.Drawing.Point(320, 22);
+            this.locationLabel.Location = new System.Drawing.Point(560, 22);
             this.locationLabel.Name = "locationLabel";
             this.locationLabel.Size = new System.Drawing.Size(42, 15);
-            this.locationLabel.TabIndex = 2;
+            this.locationLabel.TabIndex = 4;
             this.locationLabel.Text = "Место";
+            // 
+            // inventoryNumberTextBox
+            // 
+            this.inventoryNumberTextBox.Font = new System.Drawing.Font("Segoe UI", 9.5F);
+            this.inventoryNumberTextBox.Location = new System.Drawing.Point(392, 18);
+            this.inventoryNumberTextBox.Name = "inventoryNumberTextBox";
+            this.inventoryNumberTextBox.Size = new System.Drawing.Size(160, 24);
+            this.inventoryNumberTextBox.TabIndex = 3;
+            this.inventoryNumberTextBox.TextChanged += new System.EventHandler(this.FilterChanged);
+            // 
+            // inventoryNumberLabel
+            // 
+            this.inventoryNumberLabel.AutoSize = true;
+            this.inventoryNumberLabel.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.inventoryNumberLabel.Location = new System.Drawing.Point(320, 22);
+            this.inventoryNumberLabel.Name = "inventoryNumberLabel";
+            this.inventoryNumberLabel.Size = new System.Drawing.Size(46, 15);
+            this.inventoryNumberLabel.TabIndex = 2;
+            this.inventoryNumberLabel.Text = "Инв. №";
             // 
             // searchTextBox
             // 
@@ -317,6 +340,8 @@
         private System.Windows.Forms.Label statusLabel;
         private System.Windows.Forms.ComboBox locationFilterCombo;
         private System.Windows.Forms.Label locationLabel;
+        private System.Windows.Forms.TextBox inventoryNumberTextBox;
+        private System.Windows.Forms.Label inventoryNumberLabel;
         private System.Windows.Forms.TextBox searchTextBox;
         private System.Windows.Forms.Label searchLabel;
         private System.Windows.Forms.TableLayoutPanel mainLayout;

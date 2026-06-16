@@ -29,12 +29,14 @@ namespace WindowsFormsApp1
         private void SetupGrid()
         {
             dataGridView.Columns.Clear();
+            dataGridView.Columns.Add("InventoryNumber", "ИНВ. №");
             dataGridView.Columns.Add("Name", "НАЗВАНИЕ");
             dataGridView.Columns.Add("Quantity", "КОЛ-ВО");
             dataGridView.Columns.Add("Location", "МЕСТО");
             dataGridView.Columns.Add("Status", "СТАТУС");
             dataGridView.Columns.Add("Note", "ПРИМЕЧАНИЕ");
 
+            dataGridView.Columns["InventoryNumber"].FillWeight = 70;
             dataGridView.Columns["Quantity"].FillWeight = 60;
             dataGridView.Columns["Location"].FillWeight = 90;
             dataGridView.Columns["Status"].FillWeight = 90;
@@ -65,6 +67,10 @@ namespace WindowsFormsApp1
             if (!string.IsNullOrEmpty(search))
                 items = items.Where(i => i.Name.IndexOf(search, StringComparison.OrdinalIgnoreCase) >= 0);
 
+            string invSearch = inventoryNumberTextBox.Text.Trim();
+            if (!string.IsNullOrEmpty(invSearch))
+                items = items.Where(i => (i.InventoryNumber ?? string.Empty).IndexOf(invSearch, StringComparison.OrdinalIgnoreCase) >= 0);
+
             if (locationFilterCombo.SelectedIndex > 0 && locationFilterCombo.SelectedItem != null)
                 items = items.Where(i => i.Location == locationFilterCombo.SelectedItem.ToString());
 
@@ -80,7 +86,7 @@ namespace WindowsFormsApp1
             dataGridView.Rows.Clear();
             foreach (var item in _filteredItems.Skip((_currentPage - 1) * PageSize).Take(PageSize))
             {
-                int rowIndex = dataGridView.Rows.Add(item.Name, item.Quantity, item.Location, item.Status, item.Note);
+                int rowIndex = dataGridView.Rows.Add(item.InventoryNumber, item.Name, item.Quantity, item.Location, item.Status, item.Note);
                 dataGridView.Rows[rowIndex].Tag = item.Id;
             }
 
@@ -201,11 +207,13 @@ namespace WindowsFormsApp1
 
             greetingLabel.ForeColor = ThemeManager.Foreground;
             ThemeManager.StyleLabel(searchLabel);
+            ThemeManager.StyleLabel(inventoryNumberLabel);
             ThemeManager.StyleLabel(locationLabel);
             ThemeManager.StyleLabel(statusLabel);
             pageLabel.ForeColor = ThemeManager.MutedForeground;
 
             ThemeManager.StyleTextBox(searchTextBox);
+            ThemeManager.StyleTextBox(inventoryNumberTextBox);
             ThemeManager.StyleComboBox(locationFilterCombo);
             ThemeManager.StyleComboBox(statusFilterCombo);
             ThemeManager.StyleDataGridView(dataGridView);
