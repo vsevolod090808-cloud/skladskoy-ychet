@@ -1,0 +1,73 @@
+# Visual Studio / WinForms (.NET)
+## Build results
+[Bb]in/
+[Oo]bj/
+[Dd]ebug*/
+[Rr]elease*/
+x64/
+x86/
+[Aa]rm/
+[Aa]rm64/
+[Bb]uild/
+
+## Visual Studio cache/options
+.vs/
+*.user
+*.rsuser
+*.suo
+*.userosscache
+*.sln.docstates
+*.VC.db
+*.VC.VC.opendb
+
+## Rider / VS Code
+.idea/
+.vscode/
+
+## NuGet
+*.nupkg
+*.snupkg
+**/packages/*
+!**/packages/build/
+!**/packages/repositories.config
+project.lock.json
+project.fragment.lock.json
+artifacts/
+
+## MSBuild / dotnet
+*.pdb
+*.cache
+*.log
+*.tlog
+*.ilk
+*.obj
+*.tmp
+*.temp
+*.metaproj
+*.metaproj.tmp
+
+## Test results
+[Tt]est[Rr]esult*/
+[Bb]uild[Ll]og.*
+*.trx
+*.coverage
+*.coveragexml
+
+## Publish / clickonce
+publish/
+app.publish/
+
+## Local DB / settings
+*.mdf
+*.ldf
+*.sqlite
+*.db
+
+## OS files
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+
+## Crash dumps
+*.dmp
